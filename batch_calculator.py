@@ -8,6 +8,33 @@ from calculator import add, subtract, multiply, divide
 
 
 def process_calculation(operation, a_text, b_text):
+    operation = operation.strip()
+    a_text = a_text.strip()
+    b_text = b_text.strip()
+
+    if operation not in ["add", "subtract", "multiply", "divide"]:
+        return ("ERROR", "", "UNKNOWN_OPERATION")
+
+    try:
+        a = float(a_text)
+        b = float(b_text)
+    except ValueError:
+        return ("ERROR", "", "INVALID_NUMBER")
+
+    if operation == "divide" and b == 0:
+        return ("ERROR", "", "DIVISION_BY_ZERO")
+
+    if operation == "add":
+        return ("OK", add(a, b), "")
+
+    if operation == "subtract":
+        return ("OK", subtract(a, b), "")
+
+    if operation == "multiply":
+        return ("OK", multiply(a, b), "")
+
+    if operation == "divide":
+        return ("OK", divide(a, b), "")
     """Return (status, result, error_code) for one calculation.
 
     Inputs are strings. Trim whitespace and use the four imported lab functions.
