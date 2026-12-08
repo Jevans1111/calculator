@@ -17,8 +17,8 @@ submit the final CI run as a separate PDF or screenshot.
 ## 1. Starting point and Git review
 
 - Starting commit: [bd65098bbb8075c626b18ed2aa5da12e66fe88c0]
-- Reused lab files, tests and examples: [identify and acknowledge]
-- Feature branch and PR: [name, URL and saved PR file in evidence/]
+- Reused lab files, tests and examples: [calculator.py, ci.yml]
+- Feature branch and PR: [https://github.com/Jevans1111/calculator/tree/coursework]
 - Self-review: [what you checked in the diff and the outcome]
 
 ## 2. Test failure, diagnosis and fix
