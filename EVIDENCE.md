@@ -19,39 +19,39 @@ submit the final CI run as a separate PDF or screenshot.
 - Starting commit: [bd65098bbb8075c626b18ed2aa5da12e66fe88c0]
 - Reused lab files, tests and examples: [calculator.py, ci.yml]
 - Feature branch and PR: [https://github.com/Jevans1111/calculator/tree/coursework]
-- Self-review: [what you checked in the diff and the outcome]
+- Self-review: [checked that i was merging coursework files only to the coursework branch ]
 
 ## 2. Test failure, diagnosis and fix
 
 Plan this before fixing the chosen missing requirement or defect. An initially
 missing feature is acceptable; retain the test in the final suite.
 
-- Requirement and retained test: [R number, test file/function]
-- Expected result and actual failure: [your explanation]
-- Before/fix commits: [hashes]
-- Failing/passing local runs: [commands, outcomes and saved log paths]
-- Failing/passing CI runs: [URLs, matching commit hashes and saved files in evidence/]
+- Requirement and retained test: [R 1, test_batch_calculator ]
+- Expected result and actual failure: [not implemented error ]
+- Before/fix commits: [a6de50c, c0b14e1]
+- Failing/passing local runs: [commands, outcomes and evidence/local-before.txt, /local-after.txt]
+- Failing/passing CI runs: [[URLs](https://github.com/Jevans1111/calculator/actions/runs/47678437327/job/146173586679), matching commit hashes and saved files in evidence/ci-before.png, ci-after.png]
 - CI diagnosis: [event, runner, job, failed step and useful log message]
 - Cause and implementation fix: [explain what changed and why]
 
 ## 3. Repeatable checks and local hook
 
-- Common check script: [path and invocation used locally and in CI]
-- Prerequisites and hook installation: [commands or README reference]
-- Blocked commit attempt: [short transcript, base commit and working-tree state]
-- Permitted commit after the fix: [short transcript and resulting hash]
-- Hook limitations and independent CI checks: [your explanation]
+- Common check script: [check-script.sh ran localy,]
+- Prerequisites and hook installation: [ enable hook by putting it in .git folder]
+- Blocked commit attempt: [[coursework bbcc818] pre commit, FAILED test_batch_calculator.py::test_addition - AssertionError: assert ('OK', 10.0, '') == ('OK', 552, ''), base commit and working-tree state]
+- Permitted commit after the fix: [noneshown as commit is reset to default [coursework bbcc818] ]
+- Hook limitations and independent CI checks: [hook can be bypassed by temporarily disabling it]
 
 The hook may use the same failure case as section 2 or another case. A blocked
 commit attempt has no new commit hash; identify its base commit and changes.
 
 ## 4. Native and container batch runs
 
-- Native normal/mixed runs: [commands and saved output/diagnostic paths]
-- Container build/run commands and image tag: [README reference or commands]
-- Input/output transfer: [how files enter and leave the container]
-- Mixed-run interpretation: [summary, one error and later successful records]
-- Python version and Docker environment: [what you used]
+- Native normal/mixed runs: [/evidence/run-commands-used.txt  /evidence/result.csv, /mixed-result.csv]
+- Container build/run commands and image tag: [podman build -t calculator:1.0.0 .  , see run-commands-used.txt, image tag calculator:1.0.0]
+- Input/output transfer: [folders mounted to docker in the run command]
+- Mixed-run interpretation: [process continued after error inputs]
+- Python version and Docker environment: [python 3.12.3, podman version 4.9.3, on scc scalfell]
 
 ## 5. Container checks in CI during development
 
